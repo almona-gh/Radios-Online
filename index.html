@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Radios Online (﹙˓ ‍🎧 ˒﹚)</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#ff4444">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Radios Online">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <!--																-->
+  <!--	  ______   __      _____   ____  ____   __      _____		-->
+  <!--	 /\  _  \ /\ \    /\  __\ /\_  \/\  _\ /\_\    /`____\		-->
+  <!--	 \ \ \L\ \\ \ \   \ \ \_  \/_/\ \_\ \  \/_/_  /\ \___`  ®	-->
+  <!--	  \ \  __ \\ \ \   \ \  _\   \ \  _  \   /\`\ \ \____`\		-->
+  <!--	   \ \ \/\ \\ \ \__ \ \ \__   \_\ \ \ \__\ \ \ \/___l\ \	-->
+  <!--	    \ \_\ \_\\ \____\\ \____\ /\___\ \___\\ \_\ /\_____/	-->
+  <!--	     \/_/\/_/ \/____/ \/____/ \/___/\/___/ \/_/ \/____/		-->
+  <!--																-->
+  <!--																-->
+  <style>
+    :root {
+      --bg: #121212;
+      --card: #1e1e1e;
+      --accent: #ff4444;
+      --text: #f1f1f1;
+      --muted: #a0a0a0;
+      --border: #2e2e2e;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0; padding: 16px; padding-bottom: 102px;
+      background: var(--bg); color: var(--text);
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+    input, textarea, [contenteditable="true"] {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+      -webkit-touch-callout: default;
+    }
+    header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    h1 {
+      font-size: 1.2rem;
+      margin: 0;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .header-icons {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 1.45rem;
+      line-height: 1;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      outline: none;
+      text-shadow: none;
+      filter: none;
+    }
+    .header-icons:focus,
+    .header-icons:focus-visible,
+    .header-icons:active {
+      outline: none;
+      box-shadow: none;
+      text-shadow: none;
+      filter: none;
+      background: transparent;
+    }
+    @media (max-width: 380px) {
+      .header-icons { font-size: 1.2rem; }
+    }
+    button {
+      border: none; border-radius: 8px; padding: 10px 14px;
+      font-weight: 600; cursor: pointer; font-size: 0.9rem;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-add-radio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 0 14px;
+      line-height: 1;
+      height: 40px;
+      min-width: 96px;
+    }
+    .btn-add-radio .add-plus {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .btn-add-radio .add-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 0.68rem;
+      line-height: 1.08;
+      font-weight: 600;
+    }
+    .radio-actions .btn-primary { background: #f59e0b; color: #121212; }
+    .btn-secondary { background: #333; color: #fff; }
+    .btn-danger { background: #4a1c1c; color: #ff8a8a; }
+    .btn-small { padding: 6px 10px; font-size: 0.8rem; }
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+      flex: 1;
+    }
+    .subtitle {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+    header button { flex-shrink: 0; }
+    .radio-list { display: flex; flex-direction: column; gap: 10px; }
+    .radio-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    .radio-card.active { border-color: var(--accent); background: #261616; }
+    .radio-info {
+      flex: 1; min-width: 0; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      outline: none;
+    }
+    .radio-name {
+      font-weight: 600; font-size: 1rem; margin-bottom: 4px;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+      text-shadow: none;
+      filter: none;
+    }
+    .radio-url {
+      font-size: 0.75rem; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      user-select: none;
+    }
+    .radio-card:focus, .radio-card:active,
+    .radio-info:focus, .radio-info:active,
+    .radio-name:focus, .radio-name:active,
+    .radio-url:focus, .radio-url:active {
+      outline: none;
+      box-shadow: none;
+      text-shadow: none;
+      filter: none;
+      background-color: transparent;
+    }
+    .radio-card.active:active {
+      background-color: #261616;
+    }
+    .radio-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .radio-actions button,
+    #btnRestaurar,
+    #btnAccesoRapido {
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.18s ease;
+    }
+    .radio-actions button:hover,
+    #btnRestaurar:hover,
+    #btnAccesoRapido:hover {
+      transform: translateY(-1px) scale(1.06);
+      filter: brightness(1.12);
+    }
+    .radio-actions button:active,
+    #btnRestaurar:active,
+    #btnAccesoRapido:active {
+      transform: scale(0.86);
+      filter: brightness(0.95);
+    }
+    @keyframes iconPop {
+      0%   { transform: scale(0.82); box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.55); }
+      55%  { transform: scale(1.14); box-shadow: 0 0 0 7px rgba(255, 68, 68, 0); }
+      100% { transform: scale(1);    box-shadow: 0 0 0 0 rgba(255, 68, 68, 0); }
+    }
+    .radio-actions button.is-popping,
+    #btnRestaurar.is-popping,
+    #btnAccesoRapido.is-popping {
+      animation: iconPop 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .player-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #181818; border-top: 1px solid var(--border);
+      padding: 12px 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .player-top { display: flex; justify-content: space-between; align-items: center; }
+    .now-playing { font-size: 0.9rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status { font-size: 0.75rem; color: var(--muted); }
+    audio { width: 100%; height: 36px; }
+
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      display: none; justify-content: center; align-items: center; padding: 16px; z-index: 10;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; width: 100%; max-width: 400px;
+    }
+    .modal h2 { margin-top: 0; font-size: 1.1rem; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input {
+      width: 100%; padding: 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: #121212; color: #fff; font-size: 0.95rem;
+    }
+    .input-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .input-row input {
+      flex: 1;
+      min-width: 0;
+    }
+    .btn-paste {
+      background: #2b2b2b;
+      color: #f1f1f1;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    @media (hover: hover) and (pointer: fine) {
+      .radio-actions button {
+        position: relative;
+      }
+
+      .radio-actions button[data-tip]::after {
+        content: attr(data-tip);
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        background: #0f0f0f;
+        color: #fff;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 4px 8px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.15s ease;
+        z-index: 20;
+      }
+
+      .radio-actions button[data-tip]:hover::after,
+      .radio-actions button[data-tip]:focus-visible::after {
+        opacity: 1;
+      }
+
+      .radio-actions button[data-tip].tip-hidden::after,
+      .radio-actions button[data-tip].tip-hidden:hover::after,
+      .radio-actions button[data-tip].tip-hidden:focus-visible::after {
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-group">
+      <h1>
+        <span>🎙️ Radios Online</span>
+        <span class="header-icons">📻 ♫♬♪</span>
+      </h1>
+      <p class="subtitle">Creado por AMN •‿•</p>
+    </div>
+  </header>
+
+  <div id="lista" class="radio-list"></div>
+
+  <p class="footer-note" style="margin: 14px 0 0; text-align: center; font-style: italic; font-size: 0.75rem; color: var(--muted);">
+    * Si alguna radio no se escucha, probablemente haya cambiado de servidor (si tienes la url actualizada, agrégala).
+  </p>
+
+  <div class="footer-actions" style="margin: 26px auto 0; max-width: 340px; display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+    <button id="btnAccesoRapido" class="btn-primary" style="flex: 1; height: 30px; padding: 0 12px; font-size: 0.8rem; line-height: 1; white-space: nowrap;" onclick="crearAccesoRapido(); this.blur();">
+      Crear acceso rápido
+    </button>
+    <button id="btnAgregarFooter" class="btn-primary" style="flex: 1; height: 30px; padding: 0 12px; font-size: 0.8rem; line-height: 1; white-space: nowrap;" onclick="abrirModal(); this.blur();">
+      + Agregar radio
+    </button>
+  </div>
+
+  <div style="margin: 24px 0 0; text-align: center;">
+    <button id="btnRestaurar" class="btn-secondary btn-small" onclick="restaurarDefecto(); this.blur();">🪄 Restaurar el listado de radios por defecto</button>
+  </div>
+
+  <div class="player-bar">
+    <div class="player-top">
+      <div id="nowPlaying" class="now-playing">Selecciona una radio para escuchar</div>
+      <div id="status" class="status">Detenido</div>
+    </div>
+    <audio id="audio" controls preload="none"></audio>
+  </div>
+
+  <div id="modalBg" class="modal-bg">
+    <div class="modal">
+      <h2 id="modalTitle">Agregar radio</h2>
+      <input type="hidden" id="editIndex">
+      <label for="radioName">Nombre de la radio</label>
+      <input type="text" id="radioName" placeholder="Ej: Radio Ejemplo (99.1) - Ciudad">
+      <label for="radioUrl">URL del streaming</label>
+      <div class="input-row">
+        <input type="url" id="radioUrl" placeholder="Pega aquí la URL (https://...)" inputmode="url" autocomplete="off">
+        <button type="button" id="btnPegarUrl" class="btn-paste" onclick="pegarUrlDesdePortapapeles()">Pegar</button>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="cerrarModal()">Cancelar</button>
+        <button id="btnGuardarRadio" class="btn-primary" onclick="guardarRadio()">Crear</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mis_radios_online_v1';
+
+const RADIOS_DEFECTO = [
+      { nombre: 'Radio Viaducto (101.9) - Collipulli', url: 'https://sonic.streamingchilenos.com:7092/stream' },
+      { nombre: 'Radio Sureña (103.3) - Collipulli', url: 'https://connectanet.ddns.net:8443/surena' },
+      { nombre: 'Radio Millaray (88.7) - Collipulli', url: 'https://stream-152.zeno.fm/hly6ahx1nr8tv' },
+      { nombre: 'Radio Mirador (89.7) - Lautaro', url: 'https://stm9.voxhd.com.br:12876/stream' },
+      { nombre: 'Radio Caramelo (99.5) - Angol', url: 'https://sonic-cl.arkeo.cl/8080/stream' },
+      { nombre: 'Radio Bío Bío (88.1) - Temuco', url: 'https://unlimited3-cl.dps.live/biobiosantiago/mp3/icecast.audio' },
+      { nombre: 'Radio Cooperativa (93.3) - Santiago', url: 'https://unlimited11-cl.dps.live/cooperativafm/mp3/icecast.audio' },
+	  { nombre: 'Radio Agricultura (92.1)', url: 'https://unlimited11-cl.dps.live/agricultura/mp3/icecast.audio' },
+      { nombre: 'Radio El Conquistador (91.3)', url: 'https://stream10.usastreams.com/9314/stream' },
+	  { nombre: 'Radio Recuerdos 𓏲ּ𝄢', url: 'https://sonando-us.digitalproserver.com/radiorecuerdos.mp3' },
+	  { nombre: 'Radio Club 80 (Retro)', url: 'https://stream.radioclub80.cl:8022/retro80.mp3' },
+	  { nombre: 'Radio 90s (Eurodance)', url: 'https://stream-159.zeno.fm/zx9h2b61u8quv' },
+	  { nombre: 'Radio Edelweiss (100.3)', url: 'https://stm9.voxhd.com.br:13348/stream' },
+	  { nombre: 'Radio FMDOS (98.5)', url: 'https://27583.live.streamtheworld.com/FMDOSAAC_SC' },
+      { nombre: 'Radio La Mexicana (103.7)', url: 'https://audio0.tustreaming.cl/7160/aire' },
+      { nombre: 'Radio Estación Ranchera - Araucanía', url: 'https://app.sonicpanelradio.com/8046/stream' }
+    ];
+
+    function leerStorage() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY));
+      } catch {
+        return null;
+      }
+    }
+
+    function guardarStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(radios));
+      } catch {
+
+      }
+    }
+
+    let radios = leerStorage() || [...RADIOS_DEFECTO];
+    let activaIndex = -1;
+    let tipBloqueado = null;
+    let audioCtx = null;
+
+    const listaEl = document.getElementById('lista');
+    const audioEl = document.getElementById('audio');
+    const nowPlayingEl = document.getElementById('nowPlaying');
+    const statusEl = document.getElementById('status');
+    const urlInput = document.getElementById('radioUrl');
+    const esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+    listaEl.addEventListener('pointerdown', (e) => {
+      const btn = e.target.closest('.radio-actions button[data-tip]');
+      if (btn) {
+        tipBloqueado = btn.dataset.tipId;
+        btn.classList.add('tip-hidden');
+      }
+    });
+
+    listaEl.addEventListener('pointerout', (e) => {
+      const btn = e.target.closest('.radio-actions button[data-tip]');
+      if (!btn) return;
+      if (!e.relatedTarget || !btn.contains(e.relatedTarget)) {
+        btn.classList.remove('tip-hidden');
+        if (tipBloqueado === btn.dataset.tipId) {
+          tipBloqueado = null;
+        }
+      }
+    });
+
+    document.addEventListener('keydown', function (event) {
+      const key = (event.key || '').toLowerCase();
+      const ctrlOrMeta = event.ctrlKey || event.metaKey;
+
+      if (key === 'f12') {
+        event.preventDefault();
+        return false;
+      }
+      if (ctrlOrMeta && event.shiftKey && (key === 'i' || key === 'j' || key === 'c')) {
+        event.preventDefault();
+        return false;
+      }
+      if (event.metaKey && event.altKey && (key === 'i' || key === 'j')) {
+        event.preventDefault();
+        return false;
+      }
+      if (ctrlOrMeta && (key === 'u' || key === 's' || key === 'o' || key === 'f' || key === 'g')) {
+        event.preventDefault();
+        return false;
+      }
+    });
+
+    document.addEventListener('contextmenu', (e) => {
+      if (e.target.closest('input, textarea, [contenteditable="true"]')) return;
+      e.preventDefault();
+    });
+
+    document.addEventListener('selectstart', (e) => {
+      if (e.target.closest('input, textarea, [contenteditable="true"]')) return;
+      e.preventDefault();
+    });
+
+    let permitirPegadoUrl = false;
+    let desbloqueoTemporalPegado = false;
+
+    function cancelarPegadoUrl(e) {
+      if (permitirPegadoUrl || desbloqueoTemporalPegado) return;
+      e.preventDefault();
+    }
+
+    if (urlInput) {
+      urlInput.removeEventListener('paste', cancelarPegadoUrl);
+      urlInput.removeEventListener('contextmenu', cancelarPegadoUrl);
+      urlInput.addEventListener('paste', cancelarPegadoUrl);
+      urlInput.addEventListener('contextmenu', cancelarPegadoUrl);
+
+      urlInput.addEventListener('beforeinput', (e) => {
+        if (e.inputType === 'insertFromPaste' && !permitirPegadoUrl && !desbloqueoTemporalPegado) {
+          e.preventDefault();
+        }
+      });
+
+      urlInput.addEventListener('keydown', (e) => {
+        const esPegar = (e.ctrlKey || e.metaKey) && (e.key || '').toLowerCase() === 'v';
+        const esPegarShift = e.shiftKey && e.key === 'Insert';
+        if ((esPegar || esPegarShift) && !permitirPegadoUrl && !desbloqueoTemporalPegado) {
+          e.preventDefault();
+        }
+      });
+
+      urlInput.addEventListener('paste', () => {
+        if (desbloqueoTemporalPegado) {
+          setTimeout(() => {
+            desbloqueoTemporalPegado = false;
+            urlInput.value = urlInput.value.trim();
+          }, 0);
+        }
+      });
+    }
+
+    function activarPegadoManualRespaldo(motivo) {
+      desbloqueoTemporalPegado = true;
+      urlInput.focus();
+      alert(motivo);
+      setTimeout(() => {
+        desbloqueoTemporalPegado = false;
+      }, 15000);
+    }
+
+    async function pegarUrlDesdePortapapeles() {
+      sonarClic();
+      vibrarClic(10);
+      if (!urlInput) return;
+
+      permitirPegadoUrl = true;
+      try {
+        if (!navigator.clipboard || typeof navigator.clipboard.readText !== 'function') {
+          activarPegadoManualRespaldo(
+            'Este enlace no permite leer el portapapeles automáticamente. Se habilitó Pegar manualmente por 15 segundos (Ctrl+V o mantener pulsado).'
+          );
+          return;
+        }
+        const texto = (await navigator.clipboard.readText()).trim();
+        if (!texto) {
+          activarPegadoManualRespaldo(
+            'No se pudo leer texto del portapapeles. Se habilitó Pegar manualmente por 15 segundos.'
+          );
+          return;
+        }
+        urlInput.value = texto;
+      } catch {
+        activarPegadoManualRespaldo(
+          'El navegador bloqueó el acceso automático al portapapeles. Se habilitó Pegar manualmente por 15 segundos.'
+        );
+      } finally {
+        setTimeout(() => {
+          permitirPegadoUrl = false;
+        }, 0);
+      }
+    }
+
+    function sonarArcadeSecreto(zona = 'radio') {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const ahora = audioCtx.currentTime;
+        const notas = zona === 'radio'
+          ? [523.25, 659.25, 783.99, 1046.5]
+          : [587.33, 739.99, 880.0, 1174.66];
+
+        notas.forEach((freq, idx) => {
+          const t = ahora + idx * 0.065;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(freq, t);
+
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.06, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.075);
+
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+
+          osc.start(t);
+          osc.stop(t + 0.08);
+        });
+      } catch {}
+    }
+
+    function sonarClic() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const ahora = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(920, ahora);
+        osc.frequency.exponentialRampToValueAtTime(420, ahora + 0.035);
+
+        gain.gain.setValueAtTime(0.001, ahora);
+        gain.gain.exponentialRampToValueAtTime(0.08, ahora + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ahora + 0.045);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start(ahora);
+        osc.stop(ahora + 0.05);
+      } catch {
+
+      }
+    }
+
+    function vibrarClic(ms = 15) {
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(ms);
+        }
+      } catch {
+
+      }
+    }
+
+    function animarBoton(selector) {
+      requestAnimationFrame(() => {
+        const btn = listaEl.querySelector(selector);
+        if (!btn) return;
+        btn.classList.remove('is-popping');
+        void btn.offsetWidth;
+        btn.classList.add('is-popping');
+      });
+    }
+
+    function render() {
+      listaEl.innerHTML = '';
+      radios.forEach((r, i) => {
+        const card = document.createElement('div');
+        card.className = 'radio-card' + (i === activaIndex ? ' active' : '');
+        const idPlay = `${i}-play`;
+        const idEdit = `${i}-edit`;
+        const idDel  = `${i}-del`;
+        card.innerHTML = `
+          <div class="radio-info" onclick="reproducir(${i})" ontouchstart="if (window.getSelection) window.getSelection().removeAllRanges();">
+            <div class="radio-name">${r.nombre}</div>
+            <div class="radio-url">${r.url}</div>
+          </div>
+          <div class="radio-actions">
+            <button class="btn-primary btn-small ${tipBloqueado === idPlay ? 'tip-hidden' : ''}" data-tip="Reproducir" data-tip-id="${idPlay}" aria-label="Reproducir" onclick="reproducir(${i}); this.blur();">▶</button>
+            <button class="btn-secondary btn-small ${tipBloqueado === idEdit ? 'tip-hidden' : ''}" data-tip="Editar" data-tip-id="${idEdit}" aria-label="Editar" onclick="abrirModal(${i}); this.blur();">✏️</button>
+            <button class="btn-danger btn-small ${tipBloqueado === idDel ? 'tip-hidden' : ''}" data-tip="Eliminar" data-tip-id="${idDel}" aria-label="Eliminar" onclick="eliminarRadio(${i}); this.blur();">🗑</button>
+          </div>
+        `;
+        listaEl.appendChild(card);
+      });
+    }
+
+    function reproducir(i) {
+      sonarClic();
+      vibrarClic(15);
+      activaIndex = i;
+      const radio = radios[i];
+      nowPlayingEl.textContent = radio.nombre;
+      statusEl.textContent = 'Conectando...';
+      audioEl.src = radio.url;
+      audioEl.play().then(() => {
+        statusEl.textContent = 'Reproduciendo';
+      }).catch(() => {
+        statusEl.textContent = 'Error o formato no soportado';
+      });
+      render();
+      animarBoton(`button[data-tip-id="${i}-play"]`);
+    }
+
+    audioEl.addEventListener('pause', () => {
+      if (activaIndex !== -1) statusEl.textContent = 'En pausa';
+    });
+    audioEl.addEventListener('playing', () => statusEl.textContent = 'Reproduciendo');
+    audioEl.addEventListener('error', () => statusEl.textContent = 'Error al cargar stream');
+
+    function abrirModal(index = -1) {
+      sonarClic();
+      vibrarClic(10);
+      permitirPegadoUrl = false;
+      desbloqueoTemporalPegado = false;
+      const btnGuardar = document.getElementById('btnGuardarRadio');
+      document.getElementById('editIndex').value = index;
+      if (index >= 0) {
+        document.getElementById('modalTitle').textContent = 'Editar radio';
+        document.getElementById('radioName').value = radios[index].nombre;
+        urlInput.value = radios[index].url;
+        if (btnGuardar) btnGuardar.textContent = 'Guardar';
+      } else {
+        document.getElementById('modalTitle').textContent = 'Completa los campos requeridos:';
+        document.getElementById('radioName').value = '';
+        urlInput.value = '';
+        if (btnGuardar) btnGuardar.textContent = 'Crear';
+      }
+      document.getElementById('modalBg').classList.add('open');
+      if (index >= 0) animarBoton(`button[data-tip-id="${index}-edit"]`);
+    }
+
+    function cerrarModal() {
+      document.getElementById('modalBg').classList.remove('open');
+    }
+
+    function guardarRadio() {
+      const idx = parseInt(document.getElementById('editIndex').value, 10);
+      const nombre = document.getElementById('radioName').value.trim();
+      const url = urlInput.value.trim();
+      if (!nombre || !url) return alert('Completa el nombre y la URL.');
+      if (!/^https?:\/\//i.test(url)) return alert('La URL debe comenzar con http:// o https://');
+
+      const esNueva = idx < 0;
+      if (idx >= 0) {
+        radios[idx] = { nombre, url };
+        if (idx === activaIndex) reproducir(idx);
+      } else {
+        radios.push({ nombre, url });
+      }
+      guardarStorage();
+      render();
+      cerrarModal();
+      if (esNueva) {
+        setTimeout(() => alert('📌 Radio agregada a la lista!'), 50);
+      } else {
+        setTimeout(() => alert('✎ Editado Correctamente!'), 50);
+      }
+    }
+
+    function eliminarRadio(i) {
+      sonarClic();
+      vibrarClic(12);
+      animarBoton(`button[data-tip-id="${i}-del"]`);
+      if (confirm(`¿Eliminar "${radios[i].nombre}"?`)) {
+        radios.splice(i, 1);
+        if (i === activaIndex) {
+          audioEl.pause();
+          audioEl.src = '';
+          activaIndex = -1;
+          nowPlayingEl.textContent = 'Selecciona una radio';
+          statusEl.textContent = 'Detenido';
+        }
+        guardarStorage();
+        render();
+        setTimeout(() => alert('💣 Radio eliminada!'), 50);
+      }
+    }
+
+    function restaurarDefecto() {
+      sonarClic();
+      vibrarClic(12);
+      const btn = document.getElementById('btnRestaurar');
+      if (btn) {
+        btn.classList.remove('is-popping');
+        void btn.offsetWidth;
+        btn.classList.add('is-popping');
+      }
+      if (confirm(
+	  'ⓘ Importante: Las radios editadas y/o nuevas se conservarán.\n\n' +
+      '¿Deseas continuar con el proceso de restauración?'
+	    )
+	  ) {
+        const normalizarUrl = (u) => (u || '').trim().toLowerCase();
+        const urlsDefecto = new Set(RADIOS_DEFECTO.map((r) => normalizarUrl(r.url)));
+        const radiosNuevas = radios.filter((r) => !urlsDefecto.has(normalizarUrl(r.url)));
+
+        radios = RADIOS_DEFECTO.map((r) => ({ ...r })).concat(radiosNuevas);
+
+        if (activaIndex >= radios.length) {
+          audioEl.pause();
+          audioEl.src = '';
+          activaIndex = -1;
+          nowPlayingEl.textContent = 'Selecciona una radio para escuchar';
+          statusEl.textContent = 'Detenido';
+        }
+
+        guardarStorage();
+        render();
+		setTimeout(() => alert('☑ Lista restaurada!'), 50);
+      }
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+    });
+
+    function detectarEntornoAcceso() {
+      const ua = navigator.userAgent || '';
+      const platform = navigator.platform || '';
+
+      const esIos =
+        /iPhone|iPad|iPod/i.test(ua) ||
+        (platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+      const esAndroid = /Android/i.test(ua);
+      const esMovil = esIos || esAndroid || /Mobile/i.test(ua);
+
+      const enStandalone =
+        window.navigator.standalone === true ||
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches;
+
+      let navegador = 'otro';
+      if (esIos) {
+        if (/CriOS/i.test(ua)) navegador = 'chrome-ios';
+        else if (/FxiOS/i.test(ua)) navegador = 'firefox-ios';
+        else if (/EdgiOS/i.test(ua)) navegador = 'edge-ios';
+        else navegador = 'safari-ios';
+      }
+
+      return { esIos, esAndroid, esMovil, enStandalone, navegador };
+    }
+
+    function abrirModalInstalacion(titulo, texto, pasos = []) {
+      const bg = document.getElementById('installModalBg');
+      const titleEl = document.getElementById('installModalTitle');
+      const textEl = document.getElementById('installModalText');
+      const stepsEl = document.getElementById('installModalSteps');
+      if (!bg || !titleEl || !textEl || !stepsEl) {
+        alert(`${titulo}\n\n${texto}`);
+        return;
+      }
+      titleEl.textContent = titulo;
+      textEl.textContent = texto;
+      stepsEl.innerHTML = pasos.map((p) => `<li>${p}</li>`).join('');
+      stepsEl.style.display = pasos.length ? 'block' : 'none';
+      bg.classList.add('open');
+    }
+
+    function cerrarModalInstalacion() {
+      const bg = document.getElementById('installModalBg');
+      if (bg) bg.classList.remove('open');
+    }
+
+    async function crearAccesoRapido() {
+      sonarClic();
+      vibrarClic(12);
+      const btn = document.getElementById('btnAccesoRapido');
+      if (btn) {
+        btn.classList.remove('is-popping');
+        void btn.offsetWidth;
+        btn.classList.add('is-popping');
+      }
+
+      const info = detectarEntornoAcceso();
+
+      if (info.enStandalone) {
+        const lugar = info.esMovil ? 'pantalla de inicio' : 'escritorio/aplicaciones';
+        abrirModalInstalacion(
+          'Acceso rápido activo',
+          `Ya estás ejecutando Radios Online desde tu acceso directo en ${lugar}.`
+        );
+        return;
+      }
+
+      if (info.esIos) {
+        const nombreNav = info.navegador === 'safari-ios' ? 'Safari' : 'tu navegador en iPhone/iPad';
+        abrirModalInstalacion(
+          'Agregar a pantalla de inicio (iOS)',
+          `En ${nombreNav}, Apple requiere confirmarlo manualmente para crear el ícono:`,
+          [
+            'Toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba).',
+            'Desplaza hacia abajo y selecciona <strong>Agregar a inicio</strong>.',
+            'Confirma con <strong>Agregar</strong> para activar el ícono de 180×180.'
+          ]
+        );
+        return;
+      }
+
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        if (outcome === 'accepted') {
+          const msg = info.esAndroid
+            ? 'Acceso directo agregado a la pantalla de inicio de tu Android.'
+            : 'Acceso directo creado en tu escritorio / menú de aplicaciones.';
+          setTimeout(() => alert(msg), 60);
+        } else {
+          setTimeout(() => alert('Instalación cancelada. Puedes intentarlo cuando quieras.'), 60);
+        }
+        return;
+      }
+
+      if (info.esAndroid) {
+        abrirModalInstalacion(
+          'Acceso rápido en Android',
+          'El navegador aún no mostró el instalador automático. Puedes crearlo así:',
+          [
+            'Abre el menú <strong>⋮</strong> arriba a la derecha.',
+            'Toca <strong>Instalar aplicación</strong> o <strong>Agregar a pantalla principal</strong>.'
+          ]
+        );
+      } else {
+        abrirModalInstalacion(
+          'Acceso rápido en computador',
+          'El instalador automático no está listo en esta sesión. Puedes crearlo manualmente:',
+          [
+            'En Chrome/Edge: menú <strong>⋮</strong> → <strong>Guardar y compartir</strong> → <strong>Crear acceso directo</strong> (o <strong>Instalar página</strong>).',
+            'En Firefox/Safari: guarda la página en marcadores o ancla la pestaña.'
+          ]
+        );
+      }
+    }
+
+    render();
+
+    const headerIconsEl = document.querySelector('.header-icons');
+    const estadoTripleToque = {
+      radio: { count: 0, timer: null },
+      notas: { count: 0, timer: null }
+    };
+
+    function mostrarMensajeTriple(zona) {
+      sonarArcadeSecreto(zona);
+      vibrarClic(18);
+      setTimeout(() => {
+        if (zona === 'radio') {
+          alert('🛸\n¡Saludos desde Collipulli!\n(Región de la Araucanía - Chile) 🇨🇱');
+        } else {
+          alert('¡Modo musical secreto activado!\n⭑ Disfruta la música en el corazón ♬♪  𐦂𖨆𐀪𖠋');
+        }
+      }, 90);
+    }
+
+    function registrarToqueZona(zona) {
+      const reg = estadoTripleToque[zona];
+      reg.count += 1;
+      clearTimeout(reg.timer);
+      if (reg.count >= 3) {
+        reg.count = 0;
+        mostrarMensajeTriple(zona);
+      } else {
+        reg.timer = setTimeout(() => { reg.count = 0; }, 650);
+      }
+    }
+
+    if (headerIconsEl) {
+      headerIconsEl.addEventListener('mousedown', (e) => {
+        if (e.detail >= 2) e.preventDefault();
+      });
+      headerIconsEl.addEventListener('click', (e) => {
+        if (window.getSelection) window.getSelection().removeAllRanges();
+        const rect = headerIconsEl.getBoundingClientRect();
+        const zona = e.clientX <= rect.left + rect.width * 0.52 ? 'radio' : 'notas';
+        registrarToqueZona(zona);
+      });
+    }
+
+    const esOrigenSeguro =
+      location.protocol === 'https:' ||
+      location.hostname === 'localhost' ||
+      location.hostname === '127.0.0.1';
+
+    if ('serviceWorker' in navigator && esOrigenSeguro) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+  </script>
+
+  <div id="installModalBg" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal">
+      <h2 id="installModalTitle">Crear acceso rápido</h2>
+      <p id="installModalText" style="margin: 8px 0 0; font-size: 0.9rem; color: var(--muted); line-height: 1.45;"></p>
+      <ul id="installModalSteps" style="margin: 12px 0 0; padding-left: 18px; font-size: 0.85rem; color: var(--text); line-height: 1.55;"></ul>
+      <div class="modal-actions">
+        <button type="button" class="btn-primary" onclick="cerrarModalInstalacion()">Entendido</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
